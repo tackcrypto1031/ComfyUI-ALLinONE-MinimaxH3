@@ -1,133 +1,133 @@
 {
   "resolution_presets": [
-    { "label": "608x352 (0.2MP Preview)", "width": 608, "height": 352 },
-    { "label": "736x416 (0.3MP Draft)", "width": 736, "height": 416 },
-    { "label": "864x480 (0.4MP Speed)", "width": 864, "height": 480 },
-    { "label": "960x544 (0.5MP Balanced)", "width": 960, "height": 544 },
-    { "label": "1152x640 (0.7MP Quality)", "width": 1152, "height": 640 },
-    { "label": "1344x768 (0.98MP Native Max)", "width": 1344, "height": 768 }
+    { "label": "608x352（0.2MP 預覽）", "width": 608, "height": 352 },
+    { "label": "736x416（0.3MP 草稿）", "width": 736, "height": 416 },
+    { "label": "864x480（0.4MP 快速）", "width": 864, "height": 480 },
+    { "label": "960x544（0.5MP 平衡）", "width": 960, "height": 544 },
+    { "label": "1152x640（0.7MP 品質）", "width": 1152, "height": 640 },
+    { "label": "1344x768（0.98MP 原生上限）", "width": 1344, "height": 768 }
   ],
   "quality_presets": {
-    "turbo": { "label": "Turbo (Speed LoRA)", "steps": 6, "sol_attn": false, "sage": false, "kitchen": false },
-    "speed": { "label": "Speed", "steps": 20, "sol_attn": true, "sage": false, "kitchen": false },
-    "balanced": { "label": "Balanced", "steps": 30, "sol_attn": true, "sage": false, "kitchen": false },
-    "high": { "label": "High Quality", "steps": 40, "sol_attn": false, "sage": true, "kitchen": false },
-    "native": { "label": "Native", "steps": 30, "sol_attn": false, "sage": false, "kitchen": false }
+    "turbo": { "label": "Turbo（速度 LoRA）", "steps": 6, "sol_attn": false, "sage": false, "kitchen": false },
+    "speed": { "label": "快速", "steps": 20, "sol_attn": true, "sage": false, "kitchen": false },
+    "balanced": { "label": "平衡", "steps": 30, "sol_attn": true, "sage": false, "kitchen": false },
+    "high": { "label": "高品質", "steps": 40, "sol_attn": false, "sage": true, "kitchen": false },
+    "native": { "label": "原生", "steps": 30, "sol_attn": false, "sage": false, "kitchen": false }
   },
   "prompt_templates": {
     "t2v": {
-      "name": "Text to Video",
-      "wrap": "integrated_multimodal_description:\n[Shot 1] [STATE THE STYLE: Cinematic, live-action, 2D-animated, 3D CG...] {USER}\n\noverall_soundscape:\n[1-4 sentences: ambient sound, physical action sounds, non-verbal human sounds.]\n\nnon_diegetic_music:\nN/A",
+      "name": "文字轉影片",
+      "wrap": "integrated_multimodal_description:\n[Shot 1] [說明風格：電影感、真人實拍、2D 動畫、3D CG……] {USER}\n\noverall_soundscape:\n[1～4 句：環境聲、物理動作聲、非語言人聲。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Cinematic single shot",
-          "prompt": "integrated_multimodal_description:\n[Shot 1] Cinematic live-action. [DESCRIBE SUBJECT, SETTING, KEY PROPS AND LIGHTING]. [DESCRIBE THE ACTION FROM START TO FINISH, WITH AN OBSERVABLE END STATE]. The camera pushes in with small amplitude at slow speed.\n\noverall_soundscape:\n[1-4 sentences: ambience and physical sounds evolving over the shot.]\n\nnon_diegetic_music:\nN/A"
+          "name": "電影感單一鏡頭",
+          "prompt": "integrated_multimodal_description:\n[Shot 1] 電影感真人實拍。[描述主體、場景、關鍵道具與光線]。[描述從開始到結束的動作，並設定可觀察的結束狀態]。攝影機以小幅度、慢速向前推進。\n\noverall_soundscape:\n[1～4 句：鏡頭中的環境聲與物理聲音如何變化。]\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "Multi-shot scene",
-          "prompt": "integrated_multimodal_description:\n[Shot 1] [STATE THE STYLE] [OPENING BEAT].\nThe shot cuts to [Shot 2] At 00:02.000 [NEXT BEAT].\nThe shot cuts to [Shot 3] At 00:04.000 [FINAL BEAT, ENDING WITH AN OBSERVABLE END STATE].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "多鏡頭場景",
+          "prompt": "integrated_multimodal_description:\n[Shot 1] [說明風格] [開場節拍]。\n畫面在 00:02.000 切換至 [Shot 2]，[下一個節拍]。\n畫面在 00:04.000 切換至 [Shot 3]，[最後節拍，並以可觀察的結束狀態收尾]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "With dialogue",
-          "prompt": "integrated_multimodal_description:\n[Shot 1] [STATE THE STYLE] (S1) [CHARACTER DESCRIPTION] speaks: <d>[Language] Your dialogue line.</d>\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "含對白",
+          "prompt": "integrated_multimodal_description:\n[Shot 1] [說明風格]（S1）[角色描述]說話：<d>[語言] 你的對白內容。</d>\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "i2v": {
-      "name": "Image to Video",
-      "wrap": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] The scene begins exactly as shown in the first frame and comes alive. {USER}\n\noverall_soundscape:\n[1-4 sentences: ambient sound, physical action sounds, non-verbal human sounds.]\n\nnon_diegetic_music:\nN/A",
+      "name": "圖片轉影片",
+      "wrap": "在目標影片的 0.00 秒處，完整參考 <Picture 1>（來自 [Shot 1]）。\n\nintegrated_multimodal_description:\n[Shot 1] 場景完全依照首幀開始，接著活化起來。{USER}\n\noverall_soundscape:\n[1～4 句：環境聲、物理動作聲、非語言人聲。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Animate start frame",
-          "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] [STATE THE STYLE] The scene begins exactly as shown in <Picture 1> and comes alive: [DESCRIBE THE MOTION THAT LEAVES THE FIRST FRAME]. The camera pushes in with small amplitude at slow speed.\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "首幀動畫化",
+          "prompt": "在目標影片的 0.00 秒處，完整參考 <Picture 1>（來自 [Shot 1]）。\n\nintegrated_multimodal_description:\n[Shot 1] [說明風格] 場景完全依照 <Picture 1> 開始，接著活化起來：[描述離開首幀後的動作]。攝影機以小幅度、慢速向前推進。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "First to last frame",
-          "prompt": "How the reference pictures align with the target video — Picture 1 (from [Shot 1]) aligns with the 0.00-second mark of the target video; Picture 2 (from the final shot) aligns with the end of the target video.\n\nintegrated_multimodal_description:\n[Shot 1] [STATE THE STYLE] The scene starts at the first frame and transitions continuously into the last frame: [DESCRIBE THE PATH - MOVEMENT, POSE CHANGES, COMPOSITION EVOLUTION].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "首幀至末幀",
+          "prompt": "參考圖片與目標影片的對齊方式：Picture 1（來自 [Shot 1]）對齊目標影片的 0.00 秒；Picture 2（來自最後一個鏡頭）對齊目標影片結尾。\n\nintegrated_multimodal_description:\n[Shot 1] [說明風格] 場景從首幀開始，持續轉換至末幀：[描述路徑：移動、姿勢變化、構圖演進]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "r2v": {
-      "name": "Reference to Video",
-      "wrap": "subject_definitions:\n<Subject 1> is [DESCRIBE THE SUBJECT FROM <Picture 1>: age, hair, clothing, notable features].\n\nsummary:\n[reference generation] Generate a short video using the provided references: {USER}\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - [WHAT IS KEPT].\n\ndetailed_description:\n[STATE THE STYLE IN 1-2 SENTENCES BEFORE [Shot 1]]\n[Shot 1] [DESCRIBE THE SHOT IN DETAIL, USING <Subject N> / <Picture N> / <Video N> / <Audio N> LABELS].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A",
+      "name": "參考轉影片",
+      "wrap": "subject_definitions:\n<Subject 1> 是[描述 <Picture 1> 中的主體：年齡、髮型、服裝、顯著特徵]。\n\nsummary:\n[參考生成] 使用提供的參考素材產生短片：{USER}\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－[保留的內容]。\n\ndetailed_description:\n[在 [Shot 1] 之前用 1～2 句說明風格]\n[Shot 1] [使用 <Subject N>／<Picture N>／<Video N>／<Audio N> 標籤詳細描述鏡頭]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Motion reference + your audio",
-          "prompt": "subject_definitions:\n<Subject 1> is the person whose appearance comes from <Picture 1> and whose movement and performance come from <Video 1>.\n\nsummary:\n[reference generation + audio reuse] Generate a video of <Subject 1> performing the movement shown in <Video 1>, speaking in sync with the provided audio <Audio 1>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity kept exactly as in <Picture 1>.\n<Video 1> (motion and performance): weak_reference - only the movement, gestures and pacing are imitated; the person shown in <Video 1> is NOT the subject.\n<Audio 1>: fully_copy - reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nThe target video is in a cinematic, live-action style.\n[Shot 1] <Subject 1> (S1) speaks in sync with <Audio 1>, imitating the gestures, posture and head movement of <Video 1>, while keeping the exact face, hair and clothing of <Picture 1>. The face of the person in <Video 1> never appears. [DESCRIBE THE SETTING, MOOD AND CAMERA].\n\noverall_soundscape:\nThe copied audio track <Audio 1> is the complete soundtrack.\n\nnon_diegetic_music:\nN/A"
+          "name": "動作參考＋你的音訊",
+          "prompt": "subject_definitions:\n<Subject 1> 的外觀來自 <Picture 1>，動作與表演來自 <Video 1>。\n\nsummary:\n[參考生成＋音訊重用] 產生 <Subject 1> 依照 <Video 1> 動作表演、並與提供的音訊 <Audio 1> 同步說話的影片。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分完全依照 <Picture 1> 保留。\n<Video 1>（動作與表演）：weak_reference－只模仿動作、手勢與節奏；<Video 1> 中的人不是主體。\n<Audio 1>：fully_copy－以 1:1 方式重用，作為目標影片完整的最終音訊軌。\n\ndetailed_description:\n目標影片採用電影感真人實拍風格。\n[Shot 1] <Subject 1>（S1）與 <Audio 1> 同步說話，模仿 <Video 1> 的手勢、姿勢與頭部動作，同時保留 <Picture 1> 的精確臉部、髮型與服裝。<Video 1> 中人物的臉不會出現。[描述場景、情緒與攝影機]。\n\noverall_soundscape:\n複製的音訊軌 <Audio 1> 就是完整配樂。\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "Reuse the video's audio",
-          "prompt": "subject_definitions:\n<Subject 1> is the person whose appearance comes from <Picture 1>; their movement and performance come from <Video 1>.\n\nsummary:\n[video editing + audio reuse] The target video is an edited version of <Video 1> where the original performer is replaced by <Subject 1>, keeping the original soundtrack <Audio 1>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity kept exactly as in <Picture 1>.\n<Video 1> (motion, framing and performance): partially_preserved - the performance is re-enacted by <Subject 1>; the original performer does not appear.\n<Audio 1>: fully_copy - reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nThe target video is in a cinematic, live-action style.\n[Shot 1] <Subject 1> (S1) re-enacts the performance of <Video 1> - same gestures, posture, pacing and framing - with the exact face, hair and clothing of <Picture 1>; the soundtrack is the copied <Audio 1>. The face of the person in <Video 1> never appears. [DESCRIBE THE SETTING, MOOD AND CAMERA].\n\noverall_soundscape:\nThe copied audio track <Audio 1> is the complete soundtrack.\n\nnon_diegetic_music:\nN/A"
+          "name": "重用影片音訊",
+          "prompt": "subject_definitions:\n<Subject 1> 的外觀來自 <Picture 1>；動作與表演來自 <Video 1>。\n\nsummary:\n[影片編輯＋音訊重用] 目標影片是編輯後的 <Video 1>，以 <Subject 1> 取代原表演者，同時保留原始音軌 <Audio 1>。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分完全依照 <Picture 1> 保留。\n<Video 1>（動作、構圖與表演）：partially_preserved－由 <Subject 1> 重現表演；原表演者不會出現。\n<Audio 1>：fully_copy－以 1:1 方式重用，作為目標影片完整的最終音訊軌。\n\ndetailed_description:\n目標影片採用電影感真人實拍風格。\n[Shot 1] <Subject 1>（S1）重現 <Video 1> 的表演－相同手勢、姿勢、節奏與構圖－並使用 <Picture 1> 的精確臉部、髮型與服裝；音軌是複製的 <Audio 1>。<Video 1> 中人物的臉不會出現。[描述場景、情緒與攝影機]。\n\noverall_soundscape:\n複製的音訊軌 <Audio 1> 就是完整配樂。\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "Character consistency",
-          "prompt": "subject_definitions:\n<Subject 1> is the character shown in <Picture 1>: [AGE, HAIR, CLOTHING, NOTABLE FEATURES].\n\nsummary:\n[reference generation] Generate a short video starring the referenced character.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, hair, and outfit kept exactly.\n\ndetailed_description:\nThe target video is in a cinematic, live-action style with soft lighting.\n[Shot 1] <Subject 1> [DESCRIBE THE ACTION AND SETTING IN DETAIL].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "角色一致性",
+          "prompt": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的角色：[年齡、髮型、服裝、顯著特徵]。\n\nsummary:\n[參考生成] 產生一段以參考角色為主角的短片。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分、髮型與服裝完全保留。\n\ndetailed_description:\n目標影片採用柔和光線的電影感真人實拍風格。\n[Shot 1] <Subject 1> [詳細描述動作與場景]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "Reference style",
-          "prompt": "subject_definitions:\n<Subject 1> is the visual style of <Picture 1>: [DESCRIBE THE STYLE, PALETTE, MEDIUM].\n\nsummary:\n[reference generation] Generate a short video in the style of the referenced image.\n\nretention_analysis:\n<Subject 1>: partially_preserved - style and palette transferred to the new scene.\n\ndetailed_description:\n[STATE THE STYLE IN 1-2 SENTENCES]\n[Shot 1] [DESCRIBE THE SCENE, RENDERED IN THE STYLE OF <Subject 1>].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "參考風格",
+          "prompt": "subject_definitions:\n<Subject 1> 是 <Picture 1> 的視覺風格：[描述風格、色盤、媒材]。\n\nsummary:\n[參考生成] 以參考圖片的風格產生短片。\n\nretention_analysis:\n<Subject 1>：partially_preserved－將風格與色盤轉移到新場景。\n\ndetailed_description:\n[用 1～2 句說明風格]\n[Shot 1] [描述以 <Subject 1> 風格呈現的場景]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "audio_drive": {
-      "name": "Audio Drive (Lip Sync)",
-      "wrap": "subject_definitions:\n<Subject 1> is the speaker shown in <Picture 1>: [DESCRIBE THE PERSON: age, hair, clothing, notable features].\n\nsummary:\n[audio reuse] Generate a video of <Subject 1> speaking in sync with the provided audio track <Audio 1>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity kept exactly as in <Picture 1>.\n<Audio 1>: fully_copy - reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\n[Shot 1] <Subject 1> (S1) speaks, mouth movements matching every word of <Audio 1>. {USER}\n\noverall_soundscape:\nThe copied audio track <Audio 1> is the complete soundtrack.\n\nnon_diegetic_music:\nN/A",
+      "name": "音訊驅動（口型同步）",
+      "wrap": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的說話者：[描述人物：年齡、髮型、服裝、顯著特徵]。\n\nsummary:\n[音訊重用] 產生 <Subject 1> 與提供的音訊軌 <Audio 1> 同步說話的影片。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分完全依照 <Picture 1> 保留。\n<Audio 1>：fully_copy－以 1:1 方式重用，作為目標影片完整的最終音訊軌。\n\ndetailed_description:\n[Shot 1] <Subject 1>（S1）說話，嘴型動作對應 <Audio 1> 的每一句話。{USER}\n\noverall_soundscape:\n複製的音訊軌 <Audio 1> 就是完整配樂。\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Speech lip sync",
-          "prompt": "subject_definitions:\n<Subject 1> is the speaker shown in <Picture 1>: [DESCRIBE THE PERSON: age, hair, clothing, notable features].\n\nsummary:\n[audio reuse] Generate a video of <Subject 1> speaking in sync with the provided speech <Audio 1>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity kept exactly as in <Picture 1>.\n<Audio 1>: fully_copy - reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nThe target video is in a cinematic, live-action style.\n[Shot 1] <Subject 1> (S1) speaks, mouth movements matching every word of <Audio 1>. [DESCRIBE THE MOOD, SETTING AND CAMERA].\n\noverall_soundscape:\nThe copied audio track <Audio 1> is the complete soundtrack.\n\nnon_diegetic_music:\nN/A"
+          "name": "語音口型同步",
+          "prompt": "subject_definitions:\n<Subject 1> 是 <Picture 1> 中的說話者：[描述人物：年齡、髮型、服裝、顯著特徵]。\n\nsummary:\n[音訊重用] 產生 <Subject 1> 與提供的語音 <Audio 1> 同步說話的影片。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分完全依照 <Picture 1> 保留。\n<Audio 1>：fully_copy－以 1:1 方式重用，作為目標影片完整的最終音訊軌。\n\ndetailed_description:\n目標影片採用電影感真人實拍風格。\n[Shot 1] <Subject 1>（S1）說話，嘴型動作對應 <Audio 1> 的每一句話。[描述情緒、場景與攝影機]。\n\noverall_soundscape:\n複製的音訊軌 <Audio 1> 就是完整配樂。\n\nnon_diegetic_music:\n不適用"
         },
         {
-          "name": "Speech lip sync + motion reference",
-          "prompt": "subject_definitions:\n<Subject 1> is the speaker whose appearance comes from <Picture 1> and whose movement and performance come from <Video 1>.\n\nsummary:\n[audio reuse] Generate a video of <Subject 1> performing the movement shown in <Video 1>, speaking in sync with the provided audio track <Audio 1>.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity kept exactly as in <Picture 1>.\n<Video 1> (motion and performance): weak_reference - only the movement, gestures and pacing are imitated; the person shown in <Video 1> is NOT the subject.\n<Audio 1>: fully_copy - reused 1:1 as the target video's complete final audio track.\n\ndetailed_description:\nThe target video is in a cinematic, live-action style.\n[Shot 1] <Subject 1> (S1) speaks in sync with <Audio 1>, imitating the gestures, posture and head movement of <Video 1>, while keeping the exact face, hair and clothing of <Picture 1>. The face of the person in <Video 1> never appears. Close-up framing, the camera holds a static shot.\n\noverall_soundscape:\nThe copied audio track <Audio 1> is the complete soundtrack.\n\nnon_diegetic_music:\nN/A"
+          "name": "語音口型同步＋動作參考",
+          "prompt": "subject_definitions:\n<Subject 1> 的外觀來自 <Picture 1>，動作與表演來自 <Video 1>。\n\nsummary:\n[音訊重用] 產生 <Subject 1> 依照 <Video 1> 的動作表演、並與提供的音訊軌 <Audio 1> 同步說話的影片。\n\nretention_analysis:\n<Subject 1>（出現在 [Shot 1]）：fully_preserved－身分完全依照 <Picture 1> 保留。\n<Video 1>（動作與表演）：weak_reference－只模仿動作、手勢與節奏；<Video 1> 中的人不是主體。\n<Audio 1>：fully_copy－以 1:1 方式重用，作為目標影片完整的最終音訊軌。\n\ndetailed_description:\n目標影片採用電影感真人實拍風格。\n[Shot 1] <Subject 1>（S1）與 <Audio 1> 同步說話，模仿 <Video 1> 的手勢、姿勢與頭部動作，同時保留 <Picture 1> 的精確臉部、髮型與服裝。<Video 1> 中人物的臉不會出現。近景構圖，攝影機保持固定鏡頭。\n\noverall_soundscape:\n複製的音訊軌 <Audio 1> 就是完整配樂。\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "keyframes": {
-      "name": "Custom Keyframes",
-      "wrap": "integrated_multimodal_description:\nA single continuous cinematic shot with no cuts.\n\nAt the beginning, [DESCRIBE KEYFRAME 1 / STARTING SUBJECT AND ENVIRONMENT].\n\nAs the shot progresses, [DESCRIBE THE FIRST TRANSFORMATION LEADING TOWARD KEYFRAME 2]. Keep the subject visually continuous - same identity, same screen position, same approximate scale.\n\nAround the midpoint, [DESCRIBE KEYFRAME 2 / MIDDLE STATE].\n\nDuring the second half, [DESCRIBE THE SECOND TRANSFORMATION LEADING TOWARD KEYFRAME 3]. The change happens progressively, never as a sudden replacement.\n\nBy the final moments, [DESCRIBE KEYFRAME 3 / FINAL STATE].\n\n{USER}\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A",
+      "name": "自訂關鍵影格",
+      "wrap": "integrated_multimodal_description:\n單一連續的電影感鏡頭，不含剪接。\n\n開始時，[描述關鍵影格 1／起始主體與環境]。\n\n鏡頭進行時，[描述導向關鍵影格 2 的第一次變形]。讓主體在視覺上保持連續－相同身分、相同畫面位置、近似尺寸。\n\n約在中點，[描述關鍵影格 2／中間狀態]。\n\n後半段，[描述導向關鍵影格 3 的第二次變形]。變化要逐步發生，不能突然替換。\n\n最後幾個瞬間，[描述關鍵影格 3／最終狀態]。\n\n{USER}\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Morph through keyframes",
-          "prompt": "integrated_multimodal_description:\nA single continuous cinematic shot with no cuts. The SAME subject in every keyframe - describe its identity once: type, color, shape, distinctive details. It never changes color or turns into a different subject.\n\nAt the beginning, the subject matches KEYFRAME 1 exactly: [DESCRIBE KEYFRAME 1 / STARTING STATE].\n\nAs the shot progresses, [DESCRIBE THE FIRST TRANSFORMATION OR ACTION LEADING TOWARD KEYFRAME 2]. Keep the subject visually continuous - same identity, same screen position, same approximate scale during the transition.\n\nAround the midpoint, the subject matches KEYFRAME 2: [DESCRIBE KEYFRAME 2 / MIDDLE STATE].\n\nDuring the second half, [DESCRIBE THE SECOND TRANSFORMATION OR ACTION LEADING TOWARD KEYFRAME 3]. The change happens progressively rather than as a sudden replacement.\n\nBy the final moments, the subject matches KEYFRAME 3: [DESCRIBE KEYFRAME 3 / FINAL STATE].\n\noverall_soundscape:\n[1-4 sentences of ambience.]\n\nnon_diegetic_music:\nN/A"
+          "name": "穿越關鍵影格變形",
+          "prompt": "integrated_multimodal_description:\n單一連續的電影感鏡頭，不含剪接。每個關鍵影格都是相同主體－只描述一次身分：類型、顏色、形狀、獨特細節。主體不會變色，也不會變成不同主體。\n\n開始時，主體完全符合 KEYFRAME 1：[描述關鍵影格 1／起始狀態]。\n\n鏡頭進行時，[描述導向關鍵影格 2 的第一次變形或動作]。在轉換期間讓主體維持視覺連續－相同身分、相同畫面位置、近似尺寸。\n\n約在中點，主體符合 KEYFRAME 2：[描述關鍵影格 2／中間狀態]。\n\n後半段，[描述導向關鍵影格 3 的第二次變形或動作]。變化要逐步發生，不能突然替換。\n\n最後幾個瞬間，主體符合 KEYFRAME 3：[描述關鍵影格 3／最終狀態]。\n\noverall_soundscape:\n[1～4 句環境聲描述。]\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "extend": {
-      "name": "Video Extend",
-      "wrap": "integrated_multimodal_description:\n[Shot 1] Hold the exact closing framing of the source video for about 2 seconds (the camera, subject position, lighting and motion continue as they were), then continue without any visible cut: {USER}\n\noverall_soundscape:\n[Describe how the diegetic sound continues seamlessly across the join.]\n\nnon_diegetic_music:\nN/A",
+      "name": "延伸影片",
+      "wrap": "integrated_multimodal_description:\n[Shot 1] 保持來源影片結尾的精確構圖約 2 秒（攝影機、主體位置、光線與動作照原樣延續），接著無縫繼續，不要出現可見剪接：{USER}\n\noverall_soundscape:\n[描述片內聲音如何無縫跨越銜接處延續。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Continue the scene",
-          "prompt": "integrated_multimodal_description:\n[Shot 1] Hold the exact closing framing of the source video for about 2 seconds - same subject, same camera trajectory, same lighting - then continue seamlessly with no visible cut: [DESCRIBE ONLY WHAT HAPPENS NEXT].\n\noverall_soundscape:\nThe existing ambience and physical sounds continue uninterrupted across the join. [DESCRIBE NEW SOUND CHANGES CAUSED BY THE CONTINUING ACTION].\n\nnon_diegetic_music:\nN/A"
+          "name": "延續場景",
+          "prompt": "integrated_multimodal_description:\n[Shot 1] 保持來源影片結尾的精確構圖約 2 秒－相同主體、相同攝影機軌跡、相同光線－接著無縫繼續，不要出現可見剪接：[只描述接下來發生的事]。\n\noverall_soundscape:\n現有環境聲與物理聲音不間斷地跨越銜接處延續。[描述持續動作造成的新聲音變化]。\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "chain": {
-      "name": "Motion Context Chain",
-      "wrap": "integrated_multimodal_description:\n[Shot 1] Continue from the previous clip seamlessly with no visible cut. {USER}\n\noverall_soundscape:\n[Describe how the sound continues from the previous clip.]\n\nnon_diegetic_music:\nN/A",
+      "name": "動作上下文串接",
+      "wrap": "integrated_multimodal_description:\n[Shot 1] 從前一個片段無縫繼續，不要出現可見剪接。{USER}\n\noverall_soundscape:\n[描述聲音如何從前一個片段延續。]\n\nnon_diegetic_music:\n不適用",
       "presets": [
         {
-          "name": "Continuation (airlock hold)",
-          "prompt": "integrated_multimodal_description:\n[Shot 1] Hold the exact closing framing of the previous clip for about 2 seconds with subtle natural motion (a breath, a weight shift, an eyeline change), then continue seamlessly: [DESCRIBE WHAT HAPPENS NEXT].\n\noverall_soundscape:\n[Describe how the sound continues from the previous clip.]\n\nnon_diegetic_music:\nN/A"
+          "name": "延續（穩定銜接）",
+          "prompt": "integrated_multimodal_description:\n[Shot 1] 保持前一個片段結尾的精確構圖約 2 秒，加入細微自然動作（呼吸、重心轉移、視線變化），接著無縫繼續：[描述接下來發生的事]。\n\noverall_soundscape:\n[描述聲音如何從前一個片段延續。]\n\nnon_diegetic_music:\n不適用"
         }
       ]
     },
     "image": {
-      "name": "Image (H3 Studio)",
-      "wrap": "summary:\n[image generation] {USER}\n\ndetailed_description:\n[STATE THE STYLE, THEN DESCRIBE THE SUBJECT, SETTING, COMPOSITION AND LIGHTING IN DETAIL.]",
+      "name": "圖片（H3 Studio）",
+      "wrap": "summary:\n[圖片生成] {USER}\n\ndetailed_description:\n[先說明風格，再詳細描述主體、場景、構圖與光線。]",
       "presets": [
         {
-          "name": "Text to image",
-          "prompt": "summary:\n[image generation] [STATE THE STYLE: cinematic photo, 2D anime, 3D CG, painterly...] [SUBJECT] in [SETTING].\n\ndetailed_description:\nThe target image shows [DESCRIBE THE SUBJECT IN DETAIL]. The camera [COMPOSITION AND ANGLE]. [LIGHTING AND MOOD]. [FINISH: film grain, sharp focus, soft bokeh...]."
+          "name": "文字轉圖片",
+          "prompt": "summary:\n[圖片生成] [說明風格：電影感照片、2D 動畫、3D CG、繪畫感……] [主體] 位於 [場景]。\n\ndetailed_description:\n目標圖片呈現[詳細描述主體]。攝影機採用[構圖與角度]。[光線與情緒]。[質感收尾：膠片顆粒、銳利對焦、柔和散景……]。"
         },
         {
-          "name": "Image edit",
-          "prompt": "summary:\n[image edit] Start from @Image1 as the source canvas and change [WHAT CHANGES].\n\ndetailed_description:\nThe target image keeps the subject, pose and framing of @Image1. [DESCRIBE ONLY THE CHANGES: outfit, background, lighting, expression...]."
+          "name": "圖片編輯",
+          "prompt": "summary:\n[圖片編輯] 以 @Image1 作為來源畫布，變更[要變更的內容]。\n\ndetailed_description:\n目標圖片保留 @Image1 的主體、姿勢與構圖。[只描述變更內容：服裝、背景、光線、表情……]。"
         },
         {
-          "name": "Reference mix",
-          "prompt": "summary:\n[reference generation] Combine the provided references into one image: [DESCRIBE THE RESULT].\n\ndetailed_description:\n@Image1 provides [ROLE: identity, pose, style, composition...]. @Image2 provides [ROLE]. [DESCRIBE THE FINAL IMAGE: SETTING, LIGHTING, CAMERA]."
+          "name": "參考混合",
+          "prompt": "summary:\n[參考生成] 將提供的參考素材合成一張圖片：[描述結果]。\n\ndetailed_description:\n@Image1 提供[角色：身分、姿勢、風格、構圖……]。@Image2 提供[角色]。[描述最終圖片：場景、光線、攝影機]。"
         }
       ]
     }

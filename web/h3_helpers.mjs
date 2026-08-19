@@ -99,29 +99,29 @@ export function resolveFitPrimary(cfg, slots) {
 // Compact display name for an image sampling profile key so the recipe line
 // stays short. "custom" and unknown keys fall back to a plain token.
 export function imgProfileShort(key) {
-  if (!key || key === "custom") return "Custom";
+  if (!key || key === "custom") return "自訂";
   const k = String(key);
   if (k.includes("ref2v")) return "REF2V";
   if (k.includes("fl2v_8")) return "FL2VA 8";
   if (k.includes("fl2v_4")) return "FL2VA 4";
   if (k.includes("sa_solver")) return "SA-Solver 4";
   if (k.includes("er_sde")) return "ER-SDE 4";
-  if (k.includes("balanced")) return "Base 12";
-  return "Base 20";
+  if (k.includes("balanced")) return "基礎 12";
+  return "基礎 20";
 }
 
 // Friendly name for an image aspect ratio key so dropdowns and the recipe
-// line read "Widescreen" instead of "16:9". Unknown keys pass through.
+// line read a localized name instead of only "16:9". Unknown keys pass through.
 export function imgAspectName(key) {
   const names = {
-    "1:1": "Square",
-    "16:9": "Widescreen",
-    "9:16": "Portrait",
-    "4:3": "Standard",
-    "3:4": "Standard Portrait",
-    "3:2": "Wide",
-    "2:3": "Tall",
-    "21:9": "Cinematic",
+    "1:1": "正方形",
+    "16:9": "寬螢幕",
+    "9:16": "直式",
+    "4:3": "標準",
+    "3:4": "標準直式",
+    "3:2": "寬幅",
+    "2:3": "高直式",
+    "21:9": "電影寬幅",
   };
   return names[key] || key || "";
 }
