@@ -253,11 +253,11 @@ def _extract_trigger_words(header):
 async def lora_triggers(request):
     lora_name = request.query.get("name", "")
     if not lora_name:
-        return web.json_response({"ok": False, "error": "no name"}, status=400)
+        return web.json_response({"ok": False, "error": "缺少名稱"}, status=400)
     try:
         bases = folder_paths.get_folder_paths("loras")
     except Exception:
-        return web.json_response({"ok": False, "error": "cannot resolve loras folder"}, status=500)
+        return web.json_response({"ok": False, "error": "無法解析 LoRA 資料夾"}, status=500)
     for base in bases:
         candidate = os.path.normpath(os.path.join(base, lora_name))
         try:
@@ -268,7 +268,7 @@ async def lora_triggers(request):
             header = _read_safetensors_header(candidate)
             triggers = _extract_trigger_words(header)
             return web.json_response({"ok": True, "triggers": triggers, "name": lora_name})
-    return web.json_response({"ok": False, "error": "file not found", "triggers": []})
+    return web.json_response({"ok": False, "error": "找不到檔案", "triggers": []})
 
 
 # ---------------------------------------------------------------------------
@@ -396,7 +396,7 @@ def _scan_output_videos():
 async def serve_template(request):
     name = request.match_info.get("name", "")
     if name not in _ALLOWED_TEMPLATES:
-        return web.Response(status=404, text="template not found")
+        return web.Response(status=404, text="找不到範本")
     path = os.path.join(NODE_DIR, "workflows", name)
     with open(path, "r", encoding="utf-8-sig") as f:
         return web.json_response(json.load(f))
@@ -479,10 +479,10 @@ async def upload_file(request):
         reader = await request.multipart()
         field = await reader.next()
         if field is None or field.name != "file":
-            return web.json_response({"ok": False, "error": "no file field"}, status=400)
+            return web.json_response({"ok": False, "error": "缺少檔案欄位"}, status=400)
         filename = field.filename
         if not filename:
-            return web.json_response({"ok": False, "error": "no filename"}, status=400)
+            return web.json_response({"ok": False, "error": "缺少檔名"}, status=400)
         filename = Path(filename).name
         input_dir = folder_paths.get_input_directory()
         dest = os.path.join(input_dir, filename)
@@ -527,7 +527,7 @@ async def save_config_route(request):
     try:
         patch = await request.json()
         if not isinstance(patch, dict):
-            return web.json_response({"ok": False, "error": "invalid payload"}, status=400)
+            return web.json_response({"ok": False, "error": "無效的資料內容"}, status=400)
         _save_config(patch)
         return web.json_response({"ok": True})
     except Exception as e:
@@ -547,7 +547,7 @@ async def save_preset(request):
         prompt = str(data.get("prompt", "")).strip()
         original_name = str(data.get("original_name", "")).strip()
         if mode not in _VALID_MODES or not name or not prompt:
-            return web.json_response({"ok": False, "error": "a valid mode, name and prompt are required"}, status=400)
+            return web.json_response({"ok": False, "error": "需要有效的模式、名稱與提示詞"}, status=400)
         user = _load_user_config()
         custom = user.get("custom_presets", {})
         if not isinstance(custom, dict):
@@ -575,7 +575,7 @@ async def delete_preset(request):
         mode = str(data.get("mode", "")).strip()
         name = str(data.get("name", "")).strip()
         if mode not in _VALID_MODES or not name:
-            return web.json_response({"ok": False, "error": "a valid mode and name are required"}, status=400)
+            return web.json_response({"ok": False, "error": "需要有效的模式與名稱"}, status=400)
         user = _load_user_config()
         custom = user.get("custom_presets", {})
         if not isinstance(custom, dict):
@@ -684,13 +684,13 @@ async def stage_input(request):
         filename = data.get("filename", "")
         subfolder = data.get("subfolder", "")
         if not filename:
-            return web.json_response({"ok": False, "error": "no filename"}, status=400)
+            return web.json_response({"ok": False, "error": "缺少檔名"}, status=400)
         if data.get("type") == "temp":
             src = _safe_join(str(Path(folder_paths.get_temp_directory()).resolve()), subfolder, filename)
         else:
             src = _safe_join(_get_output_dir(), subfolder, filename)
         if not os.path.isfile(src):
-            return web.json_response({"ok": False, "error": "not found"}, status=404)
+            return web.json_response({"ok": False, "error": "找不到檔案"}, status=404)
         input_dir = Path(folder_paths.get_input_directory()).resolve()
         os.makedirs(str(input_dir), exist_ok=True)
         ext = os.path.splitext(filename)[1] or ".mp4"
@@ -713,7 +713,7 @@ async def toggle_favorite(request):
         if not key.endswith("|") or key.endswith("||"):
             bare = Path(str(filename or "")).name
             if not bare:
-                return web.json_response({"ok": False, "error": "no filename"}, status=400)
+                return web.json_response({"ok": False, "error": "缺少檔名"}, status=400)
         with _favorite_lock:
             favs = _load_favorites()
             bare = Path(str(filename or "")).name
@@ -738,10 +738,10 @@ async def open_folder(request):
         filename = data.get("filename", "")
         subfolder = data.get("subfolder", "")
         if not filename:
-            return web.json_response({"ok": False, "error": "no filename"})
+            return web.json_response({"ok": False, "error": "缺少檔名"})
         vpath = _safe_join(_get_output_dir(), subfolder, filename)
         if not os.path.exists(vpath):
-            return web.json_response({"ok": False, "error": "file not found"}, status=404)
+            return web.json_response({"ok": False, "error": "找不到檔案"}, status=404)
         if os.name == "nt":
             subprocess.Popen(["explorer", "/select,", vpath.replace("/", "\\")])
         else:
@@ -758,10 +758,10 @@ async def delete_file(request):
         filename = data.get("filename", "")
         subfolder = data.get("subfolder", "")
         if not filename:
-            return web.json_response({"ok": False, "error": "filename required"}, status=400)
+            return web.json_response({"ok": False, "error": "需要檔名"}, status=400)
         vpath = _safe_join(_get_output_dir(), subfolder, filename)
         if not os.path.exists(vpath):
-            return web.json_response({"ok": False, "error": "file not found"}, status=404)
+            return web.json_response({"ok": False, "error": "找不到檔案"}, status=404)
         os.remove(vpath)
         return web.json_response({"ok": True})
     except Exception as e:
@@ -841,7 +841,7 @@ class H3OneNode:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("poster", "video")
     FUNCTION = "noop"
-    CATEGORY = "One Node"
+    CATEGORY = "單一節點"
     OUTPUT_NODE = True
 
     def noop(self, unique_id=None, **kwargs):
@@ -893,7 +893,7 @@ class H3CacheBust:
     RETURN_TYPES = ("CLIP",)
     RETURN_NAMES = ("clip",)
     FUNCTION = "passthrough"
-    CATEGORY = "One Node"
+    CATEGORY = "單一節點"
 
     def passthrough(self, clip, fingerprint=""):
         return (clip,)
@@ -957,7 +957,7 @@ class H3IdentityAnchor:
     RETURN_TYPES = ("CONDITIONING",)
     RETURN_NAMES = ("conditioning",)
     FUNCTION = "apply"
-    CATEGORY = "One Node"
+    CATEGORY = "單一節點"
 
     def apply(self, conditioning, vae, latent, frame_count=124, width=1344, height=768, anchor="first", image=None):
         if image is None:
@@ -999,7 +999,7 @@ class H3AudioTrim:
     RETURN_TYPES = ("AUDIO",)
     RETURN_NAMES = ("audio",)
     FUNCTION = "apply"
-    CATEGORY = "One Node"
+    CATEGORY = "單一節點"
 
     def apply(self, audio, trim_seconds=5.0):
         if not isinstance(audio, dict) or "waveform" not in audio:
@@ -1019,4 +1019,4 @@ class H3AudioTrim:
 
 
 NODE_CLASS_MAPPINGS = {"H3OneNode": H3OneNode, "H3CacheBust": H3CacheBust, "H3IdentityAnchor": H3IdentityAnchor, "H3AudioTrim": H3AudioTrim}
-NODE_DISPLAY_NAME_MAPPINGS = {"H3OneNode": "ALL in ONE MiniMaxH3", "H3CacheBust": "H3 Cache Fingerprint (internal)", "H3IdentityAnchor": "H3 Identity Anchor (internal)", "H3AudioTrim": "H3 Audio Trim (internal)"}
+NODE_DISPLAY_NAME_MAPPINGS = {"H3OneNode": "ALL in ONE MiniMaxH3", "H3CacheBust": "H3 快取指紋（內部）", "H3IdentityAnchor": "H3 身分錨點（內部）", "H3AudioTrim": "H3 音訊裁切（內部）"}

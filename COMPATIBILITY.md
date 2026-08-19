@@ -1,52 +1,52 @@
-# Compatibility & Pinned Versions
+# 相容性與固定版本
 
-This node is developed and tested against a specific stack. When something breaks after an update, it's almost always because ComfyUI or one of the node packs moved — not because of this node. This file exists so you can match the tested stack exactly.
+本節點是依特定版本組合開發與測試。更新後若出現問題，幾乎總是因為 ComfyUI 或某個節點套件版本變動，而不是本節點本身。這份文件讓你能精確對照已測試的版本組合。
 
-## Tested environment
+## 測試環境
 
-| Component | Version |
+| 元件 | 版本 |
 |-----------|---------|
 | ComfyUI | 0.33.0 |
 | Python | 3.12.10 |
 | PyTorch | 2.9.1+cu130 |
 | OS | Windows 10/11 (portable ComfyUI) |
 
-## Custom node packs
+## 自訂節點套件
 
-These are the commit SHAs the node was developed against. You don't need to pin them unless something breaks — this table is your fallback.
+以下是本節點開發時所使用的提交 SHA。除非遇到問題，否則不必鎖定這些版本；這張表可作為備查。
 
-| Pack | Link | Tested commit | Used by |
+| 套件 | 連結 | 測試提交 | 用途 |
 |------|------|---------------|---------|
-| ComfyUI-H3-Motion-Context-MultiRef | [GitHub](https://github.com/seitanism/ComfyUI-H3-Motion-Context-MultiRef) | `87de57b` | Chain / Keyframes / Extend modes |
-| comfyui-vrgamedevgirl | [GitHub](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl) | `3931613` | Audio Drive mode |
-| ComfyUI-VideoHelperSuite | [GitHub](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) | `4ee72c0` | Preview without saving (auto-save off) |
-| ComfyUI-SeedVR2_VideoUpscaler | [GitHub](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) | `4490bd1` | Upscale mode (SeedVR2) |
-| Nvidia_RTX_Nodes_ComfyUI | [GitHub](https://github.com/Comfy-Org/Nvidia_RTX_Nodes_ComfyUI) | v0.1.3 | Upscale mode (RTX VSR) |
-| ComfyUI-MiniMax-H3-Turbo | [GitHub](https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo) | `4274783` | Turbo preset |
-| ComfyUI-SolAttn_triton | [GitHub](https://github.com/kijai/ComfyUI-SolAttn_triton) | `842c4ea` | Speed preset |
-| comfyui-kjnodes | [GitHub](https://github.com/kijai/ComfyUI-KJNodes) | `3f20054` | High Quality preset (SageAttention) / Live Preview |
-| comfy-kitchen (pip) | [GitHub](https://github.com/Comfy-Org/comfy-kitchen) | 0.2.31 | Kitchen chip (ModelAttentionBackend) |
-| ComfyUI-MiniMax-H3-Studio | [GitHub](https://github.com/thaakeno/ComfyUI-MiniMax-H3-Studio) | `99a868e` | Image mode |
+| ComfyUI-H3-Motion-Context-MultiRef | [GitHub](https://github.com/seitanism/ComfyUI-H3-Motion-Context-MultiRef) | `87de57b` | 串接／關鍵影格／延伸影片模式 |
+| comfyui-vrgamedevgirl | [GitHub](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl) | `3931613` | 音訊驅動模式 |
+| ComfyUI-VideoHelperSuite | [GitHub](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) | `4ee72c0` | 不儲存時的預覽（關閉自動儲存） |
+| ComfyUI-SeedVR2_VideoUpscaler | [GitHub](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) | `4490bd1` | 放大模式（SeedVR2） |
+| Nvidia_RTX_Nodes_ComfyUI | [GitHub](https://github.com/Comfy-Org/Nvidia_RTX_Nodes_ComfyUI) | v0.1.3 | 放大模式（RTX VSR） |
+| ComfyUI-MiniMax-H3-Turbo | [GitHub](https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo) | `4274783` | Turbo 預設 |
+| ComfyUI-SolAttn_triton | [GitHub](https://github.com/kijai/ComfyUI-SolAttn_triton) | `842c4ea` | 快速預設 |
+| comfyui-kjnodes | [GitHub](https://github.com/kijai/ComfyUI-KJNodes) | `3f20054` | 高品質預設（SageAttention）／即時預覽 |
+| comfy-kitchen (pip) | [GitHub](https://github.com/Comfy-Org/comfy-kitchen) | 0.2.31 | Kitchen 晶片（ModelAttentionBackend） |
+| ComfyUI-MiniMax-H3-Studio | [GitHub](https://github.com/thaakeno/ComfyUI-MiniMax-H3-Studio) | `99a868e` | 圖片模式 |
 
-## Known issues on newer ComfyUI cores
+## 較新 ComfyUI 核心的已知問題
 
-If your ComfyUI is newer than the tested pin and H3 breaks, update ComfyUI to the latest first — most of these are already fixed upstream.
+如果你的 ComfyUI 比測試版本新，而 H3 出現問題，請先將 ComfyUI 更新至最新版本；其中大多數問題已在上游修復。
 
-### `ComfyUI-MiniMaxH3-Cache` only conflicts with Chain and Extend
+### `ComfyUI-MiniMaxH3-Cache` 僅與串接及延伸影片衝突
 
-The H3 Cache accelerator was removed from this node because the pack has not been updated for newer ComfyUI cores. Its startup patch replaces `MiniMaxH3Model._forward` with a signature that drops the native `denoise_mask` / `audio_denoise_mask` arguments and the `cond_audio` segment, which ComfyUI-H3-Motion-Context-MultiRef Update 6 probes and refuses to run without. Upstream [PR #6](https://github.com/lihaoyun6/ComfyUI-MiniMaxH3-Cache/pull/6) only removes a `time_shift_slope` call and does not restore those signatures, so the conflict would not go away by updating.
+本節點移除 H3 Cache 加速器，因為該套件尚未更新至較新的 ComfyUI 核心。它的啟動修補會以缺少原生 `denoise_mask`／`audio_denoise_mask` 參數與 `cond_audio` 區段的簽名取代 `MiniMaxH3Model._forward`；ComfyUI-H3-Motion-Context-MultiRef Update 6 會檢查這些內容，缺少時拒絕執行。上游 [PR #6](https://github.com/lihaoyun6/ComfyUI-MiniMaxH3-Cache/pull/6) 只移除 `time_shift_slope` 呼叫，沒有恢復這些簽名，因此更新套件也無法消除衝突。
 
-The patch runs globally at startup, so it breaks **Chain and Extend on ComfyUI 0.33** even when no cache node is in the graph (verified: Extend raises the Motion-Context mask-engine guard, Chain fails with `KeyError: 'cond_audio'`). Keyframes and plain workflows (T2V / I2V / R2V / Audio Drive) are unaffected and run fine with the pack installed. If you keep the pack installed for other workflows, disable it (rename the folder to end in lowercase `.disabled`) only when you want to run Chain or Extend; otherwise the Motion-Context guard above will reject those modes.
+該修補會在啟動時全域執行，因此即使節點圖中沒有快取節點，也會在 **ComfyUI 0.33 的串接與延伸影片** 中造成問題（已驗證：延伸影片會觸發 Motion-Context mask-engine 防護，串接會失敗並出現 `KeyError: 'cond_audio'`）。安裝套件時，關鍵影格與一般工作流（T2V／I2V／R2V／音訊驅動）不受影響且可正常執行。如果因其他工作流而保留套件，只有在要執行串接或延伸影片時才停用它（將資料夾重新命名為以小寫 `.disabled` 結尾）；否則上方的 Motion-Context 防護會拒絕這些模式。
 
-### R2V: `shape mismatch: value tensor of shape [...] cannot be broadcast to indexing result of shape [...]`
+### R2V：`shape mismatch: value tensor of shape [...] cannot be broadcast to indexing result of shape [...]`
 
-Core bug on builds between 2026-08-06 and 2026-08-13 (fails at `all_video_rows[~img_update] = cond_video_rows` in `comfy/ldm/minimax/model.py`). Fixed upstream on 2026-08-13 (commit `e01fb4c`). Fix: update ComfyUI to the latest. This is not caused by the reference image count.
+2026-08-06 至 2026-08-13 之間的版本有核心錯誤（在 `comfy/ldm/minimax/model.py` 的 `all_video_rows[~img_update] = cond_video_rows` 失敗）。上游已於 2026-08-13 修復（提交 `e01fb4c`）。修復方式：將 ComfyUI 更新至最新版本。這不是參考圖片數量造成的問題。
 
-## Models
+## 模型
 
-All official, from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3):
+全部為官方模型，來源是 [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)：
 
-| File | Folder |
+| 檔案 | 資料夾 |
 |------|--------|
 | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` | `diffusion_models/` |
 | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | `diffusion_models/` |

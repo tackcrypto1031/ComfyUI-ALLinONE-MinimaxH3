@@ -21,7 +21,7 @@ export function attachOutputContextMenu(card, item, { isVideo, onExtend }) {
     });
     const action = document.createElement("button");
     action.type = "button";
-    action.textContent = isVideo ? "Send to Extend" : "Only videos can be extended";
+    action.textContent = isVideo ? "傳送至延伸" : "只有影片可以延伸";
     Object.assign(action.style, {
       width: "100%",
       border: "0",

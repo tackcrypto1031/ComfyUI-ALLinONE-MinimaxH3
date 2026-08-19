@@ -1,101 +1,101 @@
 # Changelog
 
-Newest first.
+最新版本在前。
 
 ## 0.7.0 (2026-08-19)
 
- - Comfy Kitchen attention is now a third toggle chip under Quality. It runs alone or together with SolAttn, and never with SageAttention. Needs `pip install comfy-kitchen` and a restart.
+ - Comfy Kitchen 注意力現在是「品質」下的第三個切換晶片。可單獨使用或與 SolAttn 搭配，但不能與 SageAttention 同時使用。需要執行 `pip install comfy-kitchen` 並重新啟動。
 
 ## 0.6.4 (2026-08-19)
 
- - Updated the tested node packs for ComfyUI 0.33.0: KJNodes, Motion Context, Turbo and H3 Studio.
- - Removed the H3 Cache option because its pack was not updated for newer ComfyUI and caused crashes in Chain and Extend on ComfyUI 0.33, with no fix available.
- - Speed preset no longer needs the cache pack and now runs on SolAttn only.
- - Fixed Extend mode for the new Motion Context update by adding the audio feather ticks input it now requires.
- - Image mode no longer fails when a custom size goes over H3 Studio's 8.5 MP limit: the canvas is scaled down to the allowed size and the recipe chip shows a capped note.
- - Text to Image no longer reuses reference images left over from Reference Mix or Image Edit: each image sub-mode now sends only its own images to the model.
- - Image Edit and Reference Mix now keep separate image slots: a source image added in one mode no longer shows up in the other.
- - Reference Mix slots now sit in a fixed grid with @Image numbers, so adding images no longer reflows the row.
- - Compatibility docs now list ComfyUI 0.33.0 as the tested version.
+ - 更新 ComfyUI 0.33.0 的測試節點套件：KJNodes、Motion Context、Turbo 與 H3 Studio。
+ - 移除 H3 Cache 選項，因為該套件尚未更新至較新的 ComfyUI，在 ComfyUI 0.33 的串接與延伸影片模式會造成崩潰，目前沒有可用修復。
+ - 快速預設不再需要快取套件，現在只使用 SolAttn。
+ - 配合新版 Motion Context 更新延伸影片模式，加入其現在要求的音訊 feather ticks 輸入。
+ - 圖片模式在自訂尺寸超過 H3 Studio 的 8.5 MP 上限時不再失敗：畫布會縮放至允許尺寸，配方晶片會顯示已封頂提示。
+ - 文字轉圖片不再重用參考混合或圖片編輯留下的參考圖片；每個圖片子模式現在只會將自己的圖片傳給模型。
+ - 圖片編輯與參考混合現在使用分開的圖片欄位：在其中一個模式加入的來源圖片不會再出現在另一個模式。
+ - 參考混合欄位現在位於固定網格，並顯示 @Image 編號，加入圖片時不會再重新排列整列。
+ - 相容性文件現在將 ComfyUI 0.33.0 列為測試版本。
 
 ## 0.6.3 (2026-08-18)
 
- - UI layout fixes and polish across the panel.
- - Videos and images can now fit to a chosen source frame, with a custom size option per media slot.
- - Fixed a bug where a freshly generated image could show an older one when the file name got reused.
- - Generated images now show in the History page instead of a black box.
+ - 修正面板各處的介面配置並進行細節優化。
+ - 影片與圖片現在可以依選定的來源影格調整畫布，每個媒體欄位都有自訂尺寸選項。
+ - 修正新產生的圖片在檔名重用時可能顯示舊圖片的問題。
+ - 產生的圖片現在會顯示在歷史紀錄頁面，不再是黑色方塊。
 
-Known issues: R2V has a bug following the reference video's motion, will be investigated and fixed in the next release.
+已知問題：R2V 跟隨參考影片動作時有錯誤，將在下一版調查並修復。
 
 ## 0.6.2 (2026-08-18)
 
- - The resolution dropdown got a swap button that flips any size between landscape and portrait, and custom sizes now round to the 32-pixel grid when you leave the field.
- - Every dropdown now shows its full text on hover.
- - The Tune pills are clickable and open the matching dropdown or focus the matching field.
- - The Tune section is reorganized so related settings sit together.
- - R2V now crops the first reference image to fit the frame instead of stretching it, and a hint under the references explains how multiple images are used.
+ - 解析度下拉選單新增交換按鈕，可在橫向與直向之間翻轉任意尺寸；離開欄位時，自訂尺寸會四捨五入至 32 像素網格。
+ - 所有下拉選單現在會在滑鼠停留時顯示完整文字。
+ - 「調整」晶片現在可以點擊，會開啟對應下拉選單或聚焦對應欄位。
+ - 重新整理「調整」區段，讓相關設定集中在一起。
+ - R2V 現在會裁切第一張參考圖片以符合畫面，而不是拉伸圖片；參考素材下方也會說明多張圖片的使用方式。
 
 ## 0.6.1 (2026-08-18)
 
-Live Preview now plays the whole clip while it samples instead of showing one still frame, powered by KJNodes Model Preview Override. A dropdown next to the Live Preview toggle picks between three presets: Fast, Balanced and Detailed. Fast is the lightest on generation speed, Detailed looks the best. Needs ComfyUI-KJNodes and taeh3.safetensors in a models/vae_approx folder.
+即時預覽現在會在取樣時播放完整片段，不再只顯示一張靜態影格，由 KJNodes Model Preview Override 提供。即時預覽切換旁的下拉選單可選擇三種預設：快速、平衡與詳細。快速對產生速度影響最小，詳細畫質最好。需要 ComfyUI-KJNodes 與放在 models/vae_approx 資料夾中的 taeh3.safetensors。
 
 ## 0.6.0 (2026-08-18)
 
-- The Text Encoder list now only shows the model H3 actually uses.
-- New FPS setting under Duration controls frame count and output framerate.
-- Right-click a video in the Library or Gallery to send it straight into Extend mode.
-- Extend results are auto-staged so you can chain extends.
-- Videos in the History page now have a Send to Extend button.
-- Reference image and video thumbs keep their real aspect ratio instead of being cropped square.
-- The Seed field clamps to the maximum the H3 model accepts.
-- A Resolution chip appears on the preview.
+- 文字編碼器清單現在只顯示 H3 實際使用的模型。
+- 「時長」下新增 FPS 設定，可控制影格數與輸出影格率。
+- 在媒體庫或輸出結果中的影片按右鍵，可直接傳送至延伸影片模式。
+- 延伸結果會自動暫存，方便連續延伸。
+- 歷史紀錄頁面的影片現在有「傳送至延伸」按鈕。
+- 參考圖片與影片縮圖現在保留實際長寬比，不再裁成正方形。
+- 種子欄位會限制在 H3 模型接受的最大值內。
+- 預覽中新增解析度晶片。
 
 ## 0.5.2 (2026-08-18)
 
-Each LoRA now has an on/off switch, and the Advanced panel has an Enable all / Disable all button. Disabled LoRAs keep their row but skip loading, so you can stack up to 10 LoRAs and switch between setups without deleting them.
+每個 LoRA 現在都有啟用／停用開關，進階面板也有「全部啟用／全部停用」按鈕。停用的 LoRA 會保留欄位但跳過載入，因此可以堆疊最多 10 個 LoRA，在不同配置間切換而不必刪除它們。
 
-Known issues: Chain mode can have issues, will be looked at in future releases. Images made with Image workflows can show black in the History, will be fixed in future releases.
+已知問題：串接模式可能有問題，將在未來版本處理。使用圖片工作流產生的圖片在歷史紀錄中可能顯示黑色，將在未來版本修復。
 
 ## 0.5.1 (2026-08-17)
 
-Fixed a bug where the node could still use an old photo right after you added a new one. The new photo now always loads before generation starts, and if loading fails the old photo stays instead of silently breaking.
+修正加入新照片後節點仍可能使用舊照片的問題。現在會在開始產生前先載入新照片；若載入失敗，會保留舊照片，不會靜默失效。
 
 ## 0.5.0 (2026-08-17)
 
-Image Edit and Reference Mix now include a Compare slider for checking the source against the result. Image mode now shows one final still instead of the internal frame batch. Upscaling in Image workflows is currently broken and will be fixed in a later release.
+圖片編輯與參考混合現在有「比較」滑桿，可檢查來源與結果。圖片模式現在顯示一張最終靜態圖片，不再顯示內部影格批次。圖片工作流中的放大目前無法使用，將在後續版本修復。
 
 ## 0.4.2 (2026-08-17)
 
-Minor fixes.
+小幅修正。
 
 ## 0.4.1 (2026-08-17)
 
-Live Preview is new: a toggle under the video that shows the clip while it samples with the tiny TAEH3 decoder. Needs the H3 Studio pack plus taeh3.safetensors in a models/vae_approx folder. Works in every video mode, but not with the Turbo preset or Image mode.
+新增即時預覽：影片下方的切換按鈕會使用輕量 TAEH3 解碼器，在取樣時顯示片段。需要 H3 Studio 套件，以及放在 models/vae_approx 資料夾中的 taeh3.safetensors。可用於所有影片模式，但 Turbo 預設與圖片模式除外。
 
 ## 0.3.0 (2026-08-16)
 
-New Image mode built on ComfyUI-MiniMax-H3-Studio. Text to image, edit a source image, or mix up to 9 references with @Image1 style roles. Base and LightX sampling profiles plus custom steps, sampler and scheduler. Needs the H3 Studio pack and the two Qwen3.5 prompt models, download links are in the README.
+新增以 ComfyUI-MiniMax-H3-Studio 為基礎的圖片模式。可文字轉圖片、編輯來源圖片，或混合最多 9 張具有 @Image1 風格角色的參考圖片。提供基礎與 LightX 取樣設定檔，以及自訂步數、取樣器與排程器。需要 H3 Studio 套件與兩個 Qwen3.5 提示詞模型，下載連結在 README 中。
 
-Turbo now uses whatever steps you set, 6 is only the default.
+Turbo 現在會使用你設定的步數，6 步只是一開始的預設值。
 
 ## 0.2.0 (2026-08-16)
 
-New Native quality preset that runs the H3 pipeline with no accelerators.
+新增原生品質預設，使用不含加速器的 H3 流程。
 
-SolAttn, H3 Cache and SageAttention can now be switched on and off with their own chips under Quality. Mixed setups show as Custom.
+SolAttn、H3 Cache 與 SageAttention 現在可以透過「品質」下方各自的晶片切換。混合配置會顯示為自訂。
 
 ## 0.1.2 (2026-08-15)
 
-Fixed the Support button, it now links to the real Ko-fi page.
+修正支援按鈕，現在會連到正確的 Ko-fi 頁面。
 
-README badges and beta note.
+更新 README 徽章與 Beta 說明。
 
 ## 0.1.1 (2026-08-15)
 
-Prompts are now saved per mode and restored when switching tabs.
+提示詞現在會依模式儲存，切換分頁時會還原。
 
-Compatibility docs updated to ComfyUI 0.32.0.
+相容性文件更新至 ComfyUI 0.32.0。
 
 ## 0.1.0 (2026-08-15)
 
-First release with T2V, I2V, R2V, Audio Drive, Keyframes, Extend, Chain and Upscale in a single node.
+首個版本，在單一節點中提供 T2V、I2V、R2V、音訊驅動、關鍵影格、延伸影片、串接與放大。
